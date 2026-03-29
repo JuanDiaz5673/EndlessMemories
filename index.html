@@ -401,6 +401,107 @@ ul { list-style: none; }
 }
 
 /* ═══════════════════════════════════════════
+   AWARDS & RECOGNITION
+   ═══════════════════════════════════════════ */
+.awards {
+  background: var(--ivory);
+  padding: 90px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.awards::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--sand), transparent);
+}
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.award-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 28px;
+  background: var(--white);
+  border: 1px solid var(--sand);
+  transition: all 0.5s var(--ease-out);
+  position: relative;
+}
+.badge-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.award-badge::before,
+.award-badge::after,
+.badge-frame::before,
+.badge-frame::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--gold);
+  border-style: solid;
+  border-width: 0;
+  transition: all 0.4s var(--ease-out);
+}
+.award-badge::before {
+  top: 8px; left: 8px;
+  border-top-width: 2px; border-left-width: 2px;
+}
+.award-badge::after {
+  top: 8px; right: 8px;
+  border-top-width: 2px; border-right-width: 2px;
+}
+.badge-frame::before {
+  bottom: 8px; left: 8px;
+  border-bottom-width: 2px; border-left-width: 2px;
+}
+.badge-frame::after {
+  bottom: 8px; right: 8px;
+  border-bottom-width: 2px; border-right-width: 2px;
+}
+.award-badge:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+}
+.award-badge:hover::before,
+.award-badge:hover::after,
+.award-badge:hover .badge-frame::before,
+.award-badge:hover .badge-frame::after {
+  width: 28px;
+  height: 28px;
+  border-color: #A6845C;
+}
+
+.award-badge img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .awards { padding: 60px 24px; }
+  .awards-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 300px;
+  }
+  .badge-clinic {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* ═══════════════════════════════════════════
    STATS / COUNTER
    ═══════════════════════════════════════════ */
 .stats {
@@ -789,13 +890,17 @@ ul { list-style: none; }
 .form-submit {
   display: inline-block; align-self: flex-start;
   font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
-  font-weight: 700; color: var(--white);
-  background: var(--green);
+  font-weight: 700; color: var(--pearl-text);
+  background: var(--pearl);
   padding: 16px 44px; border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
   transition: all 0.3s var(--ease-out);
   cursor: pointer;
 }
-.form-submit:hover { background: var(--green-soft); transform: translateY(-1px); }
+.form-submit:hover {
+  background: var(--pearl-hover); transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.7);
+}
 
 /* ═══════════════════════════════════════════
    FOOTER
@@ -998,6 +1103,31 @@ ul { list-style: none; }
         <p>Having received formal education and training from the renowned photographer Ana Brandt, Alina brings an extraordinary eye for detail, emotion, and storytelling to every session.</p>
         <div class="quote">We at Endless Memories create and capture beautiful, lifetime memories for you and your family to cherish forever.</div>
         <p style="font-family: var(--font-serif); font-style: italic; color: var(--green); font-size: 16px;">See through a different lens!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ AWARDS ═══════════ -->
+<section class="awards" id="awards">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Credentials</span>
+      <h2 class="section-title-script">Awards &amp; Recognition</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="awards-grid">
+      <div class="award-badge reveal">
+        <img src="Images/badges/rs=w_740,cg_true,m.png" alt="Bethpage Best of the Boro 2025 - Nominated">
+        <span class="badge-frame"></span>
+      </div>
+      <div class="award-badge reveal">
+        <img src="Images/badges/kj.png" alt="Ana Brandt Baby Clinic - New Jersey 2022">
+        <span class="badge-frame"></span>
+      </div>
+      <div class="award-badge reveal">
+        <img src="Images/badges/rs=w_740,cg_true.png" alt="International Baby Photo Awards - Alina Harutyunyan">
+        <span class="badge-frame"></span>
       </div>
     </div>
   </div>
