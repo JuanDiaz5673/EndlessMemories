@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endless Memories Photography | Maternity, Newborn & Family Photography NYC</title>
+<meta name="description" content="Award-winning maternity, newborn, children and family photography in New York by Alina. Capturing beautiful, lifetime memories one click at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   CSS CUSTOM PROPERTIES
+   ═══════════════════════════════════════════ */
+:root {
+  --white: #FFFFFF;
+  --cream: #FAF8F5;
+  --ivory: #F6F3EE;
+  --sand: #EDE8E0;
+  --charcoal: #161616;
+  --dark: #1B1B1B;
+  --text: #3A3A3A;
+  --text-light: #5E5E5E;
+  --text-muted: #9A9590;
+  --green: #2A8714;
+  --green-soft: #3A9B24;
+  --green-glow: rgba(42, 135, 20, 0.12);
+  --blush: #E8D5C8;
+  --rose: #D4919B;
+  --rose-soft: #E0A5AE;
+  --pearl: linear-gradient(135deg, #F5EDE3 0%, #E8DDD1 25%, #F2ECE4 50%, #DDD4C8 75%, #F0E8DE 100%);
+  --pearl-hover: linear-gradient(135deg, #EDE3D7 0%, #E0D3C5 25%, #EAE2D8 50%, #D5CABC 75%, #E8DFCF 100%);
+  --pearl-text: #5A4D40;
+  --gold: #B8976A;
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Quicksand', sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-soft: 0 4px 30px rgba(0,0,0,0.06);
+  --shadow-lift: 0 12px 40px rgba(0,0,0,0.10);
+  --radius: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.7;
+  font-weight: 400;
+  font-size: 15px;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+
+/* ═══════════════════════════════════════════
+   LOADER
+   ═══════════════════════════════════════════ */
+.loader {
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--charcoal);
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  transition: opacity 0.8s var(--ease-out), visibility 0.8s;
+}
+.loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-logo {
+  width: 220px; opacity: 0;
+  animation: loaderFadeIn 1s 0.2s var(--ease-out) forwards;
+  filter: brightness(10);
+}
+.loader-line {
+  width: 120px; height: 1px; background: var(--text-muted);
+  margin-top: 30px; position: relative; overflow: hidden;
+  opacity: 0; animation: loaderFadeIn 0.6s 0.5s var(--ease-out) forwards;
+}
+.loader-line::after {
+  content: ''; position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%; background: var(--white);
+  animation: loaderSlide 1.2s 0.6s var(--ease-out) forwards;
+}
+@keyframes loaderFadeIn { to { opacity: 1; } }
+@keyframes loaderSlide { to { left: 100%; } }
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 20px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.5s var(--ease-out);
+}
+.nav.scrolled {
+  background: rgba(30,30,30,0.35);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  padding: 12px 40px;
+  box-shadow: 0 2px 30px rgba(0,0,0,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-logo img {
+  height: 40px; width: auto;
+  transition: opacity 0.3s;
+}
+.nav-logo img { filter: brightness(10); }
+.nav-links {
+  display: flex; gap: 32px; align-items: center;
+}
+.nav-links a {
+  font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 600; color: var(--white);
+  position: relative; padding: 4px 0;
+  transition: color 0.3s;
+}
+.nav.scrolled .nav-links a { color: var(--white); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 1.5px; background: var(--green);
+  transition: width 0.4s var(--ease-out);
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cta-link {
+  background: var(--pearl) !important; color: var(--pearl-text) !important;
+  padding: 10px 24px !important; border-radius: 0 !important;
+  letter-spacing: 2px !important; font-size: 11px !important;
+  transition: transform 0.3s, box-shadow 0.3s !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6) !important;
+}
+.nav-cta-link:hover {
+  background: var(--pearl-hover) !important; transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.7) !important;
+}
+.nav-cta-link::after { display: none !important; }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  width: 28px; cursor: pointer; z-index: 1001; padding: 4px 0;
+}
+.hamburger span {
+  display: block; height: 1.5px; background: var(--white);
+  transition: all 0.4s var(--ease-out);
+  transform-origin: center;
+}
+.nav.scrolled .hamburger span { background: var(--white); }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--charcoal);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 28px;
+  opacity: 0; visibility: hidden;
+  transition: all 0.5s var(--ease-out);
+}
+.mobile-menu.active { opacity: 1; visibility: visible; }
+.mobile-menu a {
+  font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--white); font-weight: 500;
+  transform: translateY(20px); opacity: 0;
+  transition: all 0.4s var(--ease-out), color 0.3s;
+}
+.mobile-menu.active a {
+  transform: translateY(0); opacity: 1;
+}
+.mobile-menu.active a:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.active a:nth-child(2) { transition-delay: 0.15s; }
+.mobile-menu.active a:nth-child(3) { transition-delay: 0.2s; }
+.mobile-menu.active a:nth-child(4) { transition-delay: 0.25s; }
+.mobile-menu.active a:nth-child(5) { transition-delay: 0.3s; }
+.mobile-menu.active a:nth-child(6) { transition-delay: 0.35s; }
+.mobile-menu a:hover { color: var(--green); }
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+.hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('Images/gallery/maternity2.jpg');
+  background-size: cover; background-position: center;
+  animation: heroKenBurns 25s ease-in-out infinite alternate;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(22,22,22,0.45) 0%,
+    rgba(22,22,22,0.25) 40%,
+    rgba(22,22,22,0.50) 100%
+  );
+}
+@keyframes heroKenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  padding: 0 20px;
+}
+.hero-logo {
+  width: min(420px, 70vw); margin: 0 auto 28px;
+  opacity: 0; transform: translateY(20px);
+  animation: heroReveal 1.2s 1.8s var(--ease-out) forwards;
+  filter: brightness(10);
+}
+.hero-tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 300;
+  opacity: 0; transform: translateY(15px);
+  animation: heroReveal 1s 2.2s var(--ease-out) forwards;
+}
+.hero-divider {
+  width: 50px; height: 1px; background: rgba(255,255,255,0.4);
+  margin: 24px auto;
+  opacity: 0; animation: heroReveal 1s 2.4s var(--ease-out) forwards;
+}
+.hero-cta {
+  display: inline-block; margin-top: 8px;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--white); font-weight: 600;
+  padding: 16px 44px; border: 1px solid rgba(255,255,255,0.5);
+  transition: all 0.4s var(--ease-out);
+  opacity: 0; transform: translateY(15px);
+  animation: heroReveal 1s 2.6s var(--ease-out) forwards;
+}
+.hero-cta:hover {
+  background: var(--white); color: var(--charcoal);
+  border-color: var(--white);
+}
+@keyframes heroReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: heroReveal 1s 3s var(--ease-out) forwards;
+}
+.hero-scroll span {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); font-weight: 600;
+}
+.hero-scroll-line {
+  width: 1px; height: 40px; background: rgba(255,255,255,0.2);
+  position: relative; overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: ''; position: absolute; top: -100%; left: 0;
+  width: 100%; height: 100%; background: rgba(255,255,255,0.7);
+  animation: scrollLine 2s infinite;
+}
+@keyframes scrollLine {
+  0% { top: -100%; }
+  50% { top: 100%; }
+  100% { top: 100%; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION COMMONS
+   ═══════════════════════════════════════════ */
+.section { padding: 100px 40px; position: relative; }
+.section-lg { padding: 120px 40px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.container-wide { max-width: 1400px; margin: 0 auto; }
+
+.section-header {
+  text-align: center; margin-bottom: 60px;
+}
+.section-label {
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--green); font-weight: 700; margin-bottom: 16px;
+  display: block;
+}
+.section-title-script {
+  font-family: var(--font-script);
+  font-size: clamp(36px, 5vw, 58px);
+  color: var(--charcoal); font-weight: 400;
+  line-height: 1.2;
+}
+.section-title-serif {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--charcoal); font-weight: 300;
+  line-height: 1.3; letter-spacing: 1px;
+}
+.section-subtitle {
+  font-family: var(--font-serif);
+  font-size: 17px; color: var(--text-light);
+  max-width: 560px; margin: 16px auto 0;
+  font-weight: 300; font-style: italic;
+  line-height: 1.8;
+}
+.section-line {
+  width: 40px; height: 1px; background: var(--green);
+  margin: 20px auto 0;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-40px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(40px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* Decorative flourish divider */
+.flourish {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; padding: 0 40px; margin: 0;
+}
+.flourish-line { flex: 1; max-width: 120px; height: 1px; background: var(--sand); }
+.flourish-icon {
+  width: 20px; height: 20px; opacity: 0.3;
+}
+.flourish-icon svg { width: 100%; height: 100%; fill: var(--rose); }
+
+/* ═══════════════════════════════════════════
+   ABOUT SECTION
+   ═══════════════════════════════════════════ */
+.about { background: var(--white); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.about-image-wrap {
+  position: relative;
+}
+.about-image-frame {
+  position: relative; overflow: hidden;
+  aspect-ratio: 3/4;
+}
+.about-image-frame img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+.about-image-wrap:hover .about-image-frame img {
+  transform: scale(1.03);
+}
+.about-image-border {
+  position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px;
+  border: 1px solid var(--sand); z-index: -1;
+}
+.about-accent {
+  font-family: var(--font-script);
+  font-size: 80px; color: var(--green); opacity: 0.1;
+  position: absolute; top: -30px; right: -10px;
+  line-height: 1; pointer-events: none;
+}
+.about-text h3 {
+  font-family: var(--font-script);
+  font-size: clamp(36px, 4.5vw, 52px);
+  color: var(--charcoal); margin-bottom: 8px;
+  font-weight: 400;
+}
+.about-text .subtitle {
+  font-family: var(--font-serif);
+  font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--green); font-weight: 500;
+  margin-bottom: 28px;
+}
+.about-text p {
+  color: var(--text-light); line-height: 1.9;
+  margin-bottom: 18px; font-size: 14.5px;
+  font-weight: 400;
+}
+.about-text .quote {
+  font-family: var(--font-serif);
+  font-size: 20px; font-style: italic;
+  color: var(--charcoal); line-height: 1.6;
+  padding-left: 24px;
+  border-left: 2px solid var(--green);
+  margin: 28px 0;
+}
+
+/* ═══════════════════════════════════════════
+   STATS / COUNTER
+   ═══════════════════════════════════════════ */
+.stats {
+  background: var(--charcoal);
+  padding: 70px 40px;
+  position: relative; overflow: hidden;
+}
+.stats::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(42,135,20,0.08) 0%, transparent 60%);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px; text-align: center;
+  position: relative; z-index: 1;
+}
+.stat-item { padding: 20px; }
+.stat-number {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5vw, 56px);
+  color: var(--white); font-weight: 300;
+  line-height: 1;
+}
+.stat-number span { color: var(--green); }
+.stat-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+  margin-top: 12px;
+}
+
+/* ═══════════════════════════════════════════
+   GALLERY
+   ═══════════════════════════════════════════ */
+.gallery { background: var(--cream); }
+.gallery-filters {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 8px;
+  margin-bottom: 50px;
+}
+.gallery-filter {
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 600; padding: 10px 22px;
+  color: var(--text-light);
+  border: 1px solid transparent;
+  transition: all 0.3s var(--ease-out);
+  background: transparent;
+}
+.gallery-filter:hover { color: var(--charcoal); }
+.gallery-filter.active {
+  color: var(--charcoal);
+  border-color: var(--charcoal);
+}
+.gallery-grid {
+  columns: 3; column-gap: 16px;
+  transition: opacity 0.5s var(--ease-out);
+}
+.gallery-grid.transitioning {
+  opacity: 0;
+}
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.gallery-item.hiding {
+  opacity: 0; transform: scale(0.95);
+  position: absolute; visibility: hidden;
+  height: 0; margin: 0; overflow: hidden;
+}
+.gallery-item.extra-hidden {
+  display: none;
+}
+.gallery-item.extra-hidden.revealed {
+  display: block;
+  opacity: 1;
+}
+.gallery-view-more {
+  display: flex; justify-content: center;
+  margin-top: 48px;
+}
+.gallery-view-more-btn {
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 700; color: var(--charcoal);
+  padding: 16px 44px; border: 1px solid var(--charcoal);
+  background: transparent;
+  cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out),
+              border-color 0.4s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.gallery-view-more-btn:hover {
+  background: var(--charcoal); color: var(--white);
+  transform: translateY(-1px);
+}
+.gallery-view-more-btn:active { transform: translateY(0) scale(0.98); }
+.gallery-view-more-btn .btn-text {
+  display: inline-block;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.gallery-view-more-btn.fading .btn-text {
+  opacity: 0; transform: translateY(6px);
+}
+.gallery-view-more-btn.btn-hidden { display: none; }
+.gallery-item img {
+  width: 100%; display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(22,22,22,0.7) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.4s var(--ease-out);
+  display: flex; align-items: flex-end;
+  padding: 24px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay-text {
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--white); font-weight: 600;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(22,22,22,0.95);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: all 0.4s var(--ease-out);
+}
+.lightbox.active { opacity: 1; visibility: visible; }
+.lightbox img {
+  max-width: 90vw; max-height: 88vh;
+  object-fit: contain;
+  transform: scale(0.95); opacity: 0;
+  transition: all 0.5s var(--ease-out);
+}
+.lightbox.active img { transform: scale(1); opacity: 1; }
+.lightbox-close {
+  position: absolute; top: 24px; right: 28px;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 10;
+}
+.lightbox-close::before, .lightbox-close::after {
+  content: ''; position: absolute;
+  width: 24px; height: 1.5px; background: var(--white);
+}
+.lightbox-close::before { transform: rotate(45deg); }
+.lightbox-close::after { transform: rotate(-45deg); }
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: opacity 0.3s;
+}
+.lightbox-nav:hover { opacity: 0.7; }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-nav svg { width: 24px; height: 24px; stroke: white; fill: none; stroke-width: 1.5; }
+
+/* ═══════════════════════════════════════════
+   SERVICES / PACKAGES
+   ═══════════════════════════════════════════ */
+.services { background: var(--white); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.service-card {
+  padding: 44px 32px;
+  background: var(--cream);
+  border: 1px solid transparent;
+  text-align: center;
+  transition: all 0.5s var(--ease-out);
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--green);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.service-card:hover { border-color: var(--sand); box-shadow: var(--shadow-soft); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+  width: 44px; height: 44px; margin: 0 auto 20px;
+  display: flex; align-items: center; justify-content: center;
+}
+.service-icon svg { width: 100%; height: 100%; stroke: var(--green); fill: none; stroke-width: 1; }
+.service-card h3 {
+  font-family: var(--font-serif);
+  font-size: 22px; color: var(--charcoal);
+  font-weight: 400; margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+.service-card .details {
+  font-size: 13px; color: var(--text-light);
+  line-height: 2; margin-bottom: 24px;
+}
+.service-card .details strong { color: var(--charcoal); font-weight: 600; }
+.service-btn {
+  display: inline-block;
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 700; color: var(--green);
+  padding: 12px 28px; border: 1px solid var(--green);
+  transition: all 0.3s var(--ease-out);
+}
+.service-btn:hover {
+  background: var(--green); color: var(--white);
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════ */
+.testimonials {
+  background: var(--ivory);
+  overflow: hidden;
+}
+.testimonials-track {
+  position: relative;
+  max-width: 700px; margin: 0 auto;
+  min-height: 220px;
+}
+.testimonial-slide {
+  position: absolute; inset: 0;
+  text-align: center;
+  opacity: 0; transform: translateX(60px);
+  transition: all 0.7s var(--ease-out);
+  pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.testimonial-slide.active {
+  opacity: 1; transform: translateX(0);
+  pointer-events: auto;
+}
+.testimonial-slide.exit {
+  opacity: 0; transform: translateX(-60px);
+}
+.testimonial-stars {
+  display: flex; gap: 4px; justify-content: center; margin-bottom: 24px;
+}
+.testimonial-stars svg { width: 16px; height: 16px; fill: var(--gold); }
+.testimonial-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.5vw, 24px);
+  color: var(--charcoal); font-weight: 300;
+  font-style: italic; line-height: 1.7;
+  max-width: 600px;
+}
+.testimonial-author {
+  margin-top: 28px;
+  font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 700; color: var(--text-muted);
+}
+.testimonial-dots {
+  display: flex; gap: 10px; justify-content: center;
+  margin-top: 40px;
+}
+.testimonial-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--sand); cursor: pointer;
+  transition: all 0.3s;
+}
+.testimonial-dot.active {
+  background: var(--green); transform: scale(1.2);
+}
+
+/* ═══════════════════════════════════════════
+   NOW BOOKING
+   ═══════════════════════════════════════════ */
+.booking {
+  position: relative;
+  padding: 120px 40px; text-align: center;
+  overflow: hidden;
+}
+.booking-bg {
+  position: absolute; inset: 0;
+  background-image: url('Images/gallery/maternity5.jpg');
+  background-size: cover; background-position: center;
+  background-attachment: fixed;
+}
+.booking-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(22,22,22,0.65);
+}
+.booking-content {
+  position: relative; z-index: 2;
+}
+.booking h2 {
+  font-family: var(--font-script);
+  font-size: clamp(40px, 6vw, 72px);
+  color: var(--white); font-weight: 400;
+  margin-bottom: 12px;
+}
+.booking p {
+  font-family: var(--font-serif);
+  font-size: 18px; color: rgba(255,255,255,0.7);
+  letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 300; margin-bottom: 36px;
+}
+.booking-cta {
+  display: inline-block;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 700; color: var(--white);
+  padding: 18px 48px; border: 1.5px solid var(--white);
+  transition: all 0.4s var(--ease-out);
+}
+.booking-cta:hover {
+  background: var(--white); color: var(--charcoal);
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+   ═══════════════════════════════════════════ */
+.contact { background: var(--cream); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.contact-info h3 {
+  font-family: var(--font-script);
+  font-size: 40px; color: var(--charcoal);
+  margin-bottom: 24px;
+}
+.contact-info p {
+  color: var(--text-light); line-height: 1.9;
+  margin-bottom: 32px; font-size: 14.5px;
+}
+.contact-detail {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 18px;
+}
+.contact-detail-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--green-glow);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-detail-icon svg { width: 16px; height: 16px; stroke: var(--green); fill: none; stroke-width: 2; }
+.contact-detail span {
+  font-size: 14px; color: var(--text);
+}
+.contact-detail a { transition: color 0.3s; }
+.contact-detail a:hover { color: var(--green); }
+.contact-socials {
+  display: flex; gap: 14px; margin-top: 32px;
+}
+.contact-social {
+  width: 42px; height: 42px;
+  border: 1px solid var(--sand);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s var(--ease-out);
+}
+.contact-social:hover {
+  border-color: var(--green); background: var(--green-glow);
+}
+.contact-social svg { width: 16px; height: 16px; fill: var(--text); transition: fill 0.3s; }
+.contact-social:hover svg { fill: var(--green); }
+
+/* Contact Form */
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.form-group { position: relative; }
+.form-group input, .form-group textarea {
+  width: 100%; padding: 16px 20px;
+  background: var(--white); border: 1px solid var(--sand);
+  font-family: var(--font-body); font-size: 14px;
+  color: var(--charcoal);
+  transition: border-color 0.3s;
+  outline: none; border-radius: 0;
+  -webkit-appearance: none;
+}
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--green);
+}
+.form-group textarea { resize: vertical; min-height: 140px; }
+.form-group input::placeholder, .form-group textarea::placeholder {
+  color: var(--text-muted); font-weight: 400;
+}
+.form-submit {
+  display: inline-block; align-self: flex-start;
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 700; color: var(--white);
+  background: var(--green);
+  padding: 16px 44px; border: none;
+  transition: all 0.3s var(--ease-out);
+  cursor: pointer;
+}
+.form-submit:hover { background: var(--green-soft); transform: translateY(-1px); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  background: var(--charcoal); padding: 60px 40px 30px;
+  color: var(--white);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 40px; align-items: start;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-nav {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.footer-nav a {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); font-weight: 500;
+  transition: color 0.3s;
+}
+.footer-nav a:hover { color: var(--white); }
+.footer-center {
+  text-align: center;
+}
+.footer-logo {
+  width: 180px; margin: 0 auto;
+  filter: brightness(10);
+  opacity: 0.7;
+}
+.footer-tagline {
+  font-family: var(--font-serif);
+  font-size: 13px; color: rgba(255,255,255,0.3);
+  margin-top: 16px; font-style: italic;
+}
+.footer-socials {
+  display: flex; gap: 14px; justify-content: flex-end;
+}
+.footer-social {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.footer-social:hover { border-color: var(--green); }
+.footer-social svg { width: 14px; height: 14px; fill: rgba(255,255,255,0.4); transition: fill 0.3s; }
+.footer-social:hover svg { fill: var(--green); }
+.footer-bottom {
+  text-align: center; padding-top: 28px;
+}
+.footer-copy {
+  font-size: 11px; color: rgba(255,255,255,0.25);
+  letter-spacing: 1.5px;
+}
+
+/* ═══════════════════════════════════════════
+   FLOATING BOOK NOW
+   ═══════════════════════════════════════════ */
+.float-btn {
+  position: fixed; bottom: 28px; right: 28px;
+  z-index: 900;
+  background: var(--pearl); color: var(--pearl-text);
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 700; padding: 14px 28px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.6);
+  transition: all 0.4s var(--ease-out);
+  opacity: 0; transform: translateY(20px);
+  pointer-events: none;
+}
+.float-btn.visible {
+  opacity: 1; transform: translateY(0);
+  pointer-events: auto;
+}
+.float-btn:hover {
+  transform: translateY(-3px);
+  background: var(--pearl-hover);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { columns: 2; }
+  .about-grid { gap: 50px; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 70px 24px; }
+  .section-lg { padding: 80px 24px; }
+  .nav { padding: 16px 24px; }
+  .nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about-image-frame { max-width: 400px; margin: 0 auto; }
+  .about-image-border { top: 12px; left: 12px; right: -12px; bottom: -12px; }
+
+  .gallery-grid { columns: 2; column-gap: 10px; }
+  .gallery-item { margin-bottom: 10px; }
+
+  .services-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+
+  .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat-number { font-size: 32px; }
+  .stat-label { font-size: 9px; letter-spacing: 2px; }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+  .booking { padding: 80px 24px; background-attachment: scroll; }
+  .booking-bg { background-attachment: scroll; }
+
+  .footer-top { grid-template-columns: 1fr; text-align: center; gap: 28px; }
+  .footer-socials { justify-content: center; }
+  .footer-nav { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid { columns: 1; }
+  .hero-cta { padding: 14px 32px; }
+  .gallery-filters { gap: 4px; }
+  .gallery-filter { padding: 8px 14px; font-size: 10px; letter-spacing: 1.5px; }
+  .stats-grid { grid-template-columns: 1fr; gap: 8px; }
+  .stat-item { padding: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOADER ═══════════ -->
+<div class="loader" id="loader">
+  <img src="Images/qt=q_95.webp" alt="Endless Memories" class="loader-logo">
+  <div class="loader-line"></div>
+</div>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <img src="Images/qt=q_95.webp" alt="Endless Memories Photography">
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#gallery">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta-link">Book Now</a>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#gallery">Portfolio</a>
+  <a href="#services">Services</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact">Book Now</a>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <img src="Images/rs=w_2276,h_712,cg_true.webp" alt="Endless Memories Photography" class="hero-logo">
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Maternity &middot; Newborn &middot; Children Photography &amp; More</p>
+    <a href="#gallery" class="hero-cta">View Portfolio</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="section section-lg about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal-left">
+        <div class="about-image-frame">
+          <img src="Images/gallery/about-hero.jpeg" alt="Alina - Photographer" loading="lazy">
+        </div>
+        <div class="about-image-border"></div>
+        <div class="about-accent">EM</div>
+      </div>
+      <div class="about-text reveal-right">
+        <span class="section-label">The Photographer</span>
+        <h3>Meet Alina</h3>
+        <p class="subtitle">International Award Winning Photographer</p>
+        <p>Alina absolutely loves what she does. After getting married to her amazing husband and becoming a mother to her two incredible boys, photography became her biggest passion.</p>
+        <p>Having received formal education and training from the renowned photographer Ana Brandt, Alina brings an extraordinary eye for detail, emotion, and storytelling to every session.</p>
+        <div class="quote">We at Endless Memories create and capture beautiful, lifetime memories for you and your family to cherish forever.</div>
+        <p style="font-family: var(--font-serif); font-style: italic; color: var(--green); font-size: 16px;">See through a different lens!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS ═══════════ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number"><span data-count="500">0</span>+</div>
+        <div class="stat-label">Sessions Captured</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number"><span data-count="5">0</span>+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number"><span data-count="100">0</span>%</div>
+        <div class="stat-label">5-Star Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<section class="section section-lg gallery" id="gallery">
+  <div class="container-wide">
+    <div class="section-header reveal">
+      <span class="section-label">Portfolio</span>
+      <h2 class="section-title-script">Captured Moments</h2>
+      <p class="section-subtitle">Every image tells a story of love, joy, and the beautiful journey of life.</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="gallery-filters reveal">
+      <button class="gallery-filter active" data-filter="all">All</button>
+      <button class="gallery-filter" data-filter="maternity">Maternity</button>
+      <button class="gallery-filter" data-filter="newborn">Newborn</button>
+      <button class="gallery-filter" data-filter="holiday">Holiday</button>
+      <button class="gallery-filter" data-filter="portraits">Portraits</button>
+      <button class="gallery-filter" data-filter="engagements">Engagements</button>
+      <button class="gallery-filter" data-filter="milestones">Milestones</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-category="maternity">
+        <img src="Images/gallery/maternity2.jpg" alt="Maternity Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Maternity</span></div>
+      </div>
+      <div class="gallery-item" data-category="newborn">
+        <img src="Images/gallery/newborn1.jpg" alt="Newborn Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Newborn</span></div>
+      </div>
+      <div class="gallery-item" data-category="engagements">
+        <img src="Images/gallery/engagement1.jpg" alt="Engagement Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Engagements</span></div>
+      </div>
+      <div class="gallery-item" data-category="maternity">
+        <img src="Images/gallery/maternity3.jpg" alt="Maternity Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Maternity</span></div>
+      </div>
+      <div class="gallery-item" data-category="holiday">
+        <img src="Images/gallery/holiday1.jpg" alt="Holiday Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Holiday</span></div>
+      </div>
+      <div class="gallery-item" data-category="portraits">
+        <img src="Images/gallery/portrait1.jpg" alt="Portrait Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Portraits</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="milestones">
+        <img src="Images/gallery/milestone1.jpg" alt="Milestone Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Milestones</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="maternity">
+        <img src="Images/gallery/maternity5.jpg" alt="Maternity Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Maternity</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="newborn">
+        <img src="Images/gallery/newborn2.jpg" alt="Newborn Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Newborn</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="engagements">
+        <img src="Images/gallery/engagement2.jpg" alt="Engagement Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Engagements</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="maternity">
+        <img src="Images/gallery/maternity4.jpg" alt="Maternity Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Maternity</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="newborn">
+        <img src="Images/gallery/newborn3.jpg" alt="Newborn Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Newborn</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="milestones">
+        <img src="Images/gallery/milestone2.jpg" alt="Milestone Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Milestones</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="portraits">
+        <img src="Images/gallery/portrait2.jpg" alt="Portrait Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Portraits</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="maternity">
+        <img src="Images/gallery/maternity6.jpg" alt="Maternity Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Maternity</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="holiday">
+        <img src="Images/gallery/holiday2.jpg" alt="Holiday Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Holiday</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="newborn">
+        <img src="Images/gallery/newborn4.jpg" alt="Newborn Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Newborn</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="maternity">
+        <img src="Images/gallery/maternity1.jpg" alt="Maternity Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Maternity</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="milestones">
+        <img src="Images/gallery/sitter1.jpg" alt="Sitter Session" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Milestones</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="maternity">
+        <img src="Images/gallery/family1.jpg" alt="Family Photography" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Maternity</span></div>
+      </div>
+      <div class="gallery-item extra-hidden" data-category="milestones">
+        <img src="Images/gallery/sitter2.jpg" alt="Sitter Session" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Milestones</span></div>
+      </div>
+    </div>
+    <div class="gallery-view-more">
+      <button class="gallery-view-more-btn" id="viewMoreBtn"><span class="btn-text">View More</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<section class="section section-lg services" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title-script">Services &amp; Packages</h2>
+      <p class="section-subtitle">Tailored photography experiences designed to capture your most treasured moments.</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid">
+      <!-- Maternity -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><path d="M24 4c-5 8-14 14-14 24a14 14 0 0028 0C38 18 29 12 24 4z"/></svg>
+        </div>
+        <h3>Maternity</h3>
+        <div class="details">
+          <strong>Mini</strong> &mdash; 5 Photos &middot; 1 Backdrop &middot; Props Included<br>
+          <strong>Full</strong> &mdash; 10 Photos &middot; 2 Backdrops &middot; Partner &amp; Children
+        </div>
+        <a href="#contact" class="service-btn">Inquire</a>
+      </div>
+      <!-- Newborn -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="10"/><path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16"/></svg>
+        </div>
+        <h3>Newborn</h3>
+        <div class="details">
+          <strong>Mini</strong> &mdash; 8 Photos &middot; All Props &amp; Outfits Included<br>
+          <strong>Full</strong> &mdash; 15 Photos &middot; Family &amp; Siblings Included
+        </div>
+        <a href="#contact" class="service-btn">Inquire</a>
+      </div>
+      <!-- 1st Birthday -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="20" rx="3"/><rect x="14" y="12" width="20" height="8" rx="2"/><line x1="24" y1="12" x2="24" y2="6"/><circle cx="24" cy="4" r="2"/></svg>
+        </div>
+        <h3>1st Birthday &amp; Cake Smash</h3>
+        <div class="details">
+          <strong>Mini</strong> &mdash; 8 Photos &middot; 1 Backdrop &middot; Props Included<br>
+          <strong>Full</strong> &mdash; 15 Photos &middot; 2 Backdrops &middot; Outfit Change
+        </div>
+        <a href="#contact" class="service-btn">Inquire</a>
+      </div>
+      <!-- Family -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><circle cx="16" cy="14" r="7"/><circle cx="34" cy="14" r="5"/><path d="M4 40c0-7.7 5.4-14 12-14s12 6.3 12 14"/><path d="M30 40c0-5.5 3-10 8-10s8 4.5 8 10"/></svg>
+        </div>
+        <h3>Family Portraits</h3>
+        <div class="details">
+          <strong>Session</strong> &mdash; 10 Photos &middot; 1 Backdrop<br>
+          Props Included &middot; Outdoor Available
+        </div>
+        <a href="#contact" class="service-btn">Inquire</a>
+      </div>
+      <!-- Holiday -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><polygon points="24,2 29,18 46,18 32,28 37,44 24,34 11,44 16,28 2,18 19,18"/></svg>
+        </div>
+        <h3>Holiday Sessions</h3>
+        <div class="details">
+          <strong>Mini</strong> &mdash; 5 Photos &middot; 1 Backdrop &middot; Props Included<br>
+          <strong>Full</strong> &mdash; 8 Photos &middot; Outfit Change &middot; Family
+        </div>
+        <a href="#contact" class="service-btn">Inquire</a>
+      </div>
+      <!-- Headshots -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><rect x="6" y="4" width="36" height="40" rx="3"/><circle cx="24" cy="20" r="8"/><line x1="14" y1="36" x2="34" y2="36"/></svg>
+        </div>
+        <h3>Professional Headshots</h3>
+        <div class="details">
+          <strong>Session</strong> &mdash; 5 Photos &middot; 1 Backdrop<br>
+          In-Studio &middot; Full Package Available
+        </div>
+        <a href="#contact" class="service-btn">Inquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="section section-lg testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Kind Words</span>
+      <h2 class="section-title-script">Client Love</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial-slide active">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+        </div>
+        <p class="testimonial-quote">Most Sincere and Sophisticated. I definitely recommend EndlessMemoriesNY. Captioning Memories that will wow the most picky viewer!</p>
+        <p class="testimonial-author">Marina B.</p>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+        </div>
+        <p class="testimonial-quote">Hands down the best experience. She's sweet and takes AMAZING pictures! The poses, the lighting, major skill and art!</p>
+        <p class="testimonial-author">Ashley S.</p>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+        </div>
+        <p class="testimonial-quote">Her enthusiasm, creativity and passion behind the lens shows why she's so great at what she does. She has a gentle, nurturing touch.</p>
+        <p class="testimonial-author">Alexandria B.</p>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+        </div>
+        <p class="testimonial-quote">Loved the energy of the photographer from the moment we met her. She made it so much fun and smooth. Would definitely work with her again!</p>
+        <p class="testimonial-author">Hadiatou T.</p>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,19 10,15.5 4.5,19 6,12 1,7.5 7.5,7"/></svg>
+        </div>
+        <p class="testimonial-quote">Warm and friendly, extremely kind person. The photos are absolutely beautiful. A wonderful and pleasant atmosphere.</p>
+        <p class="testimonial-author">Elizabeth R.</p>
+      </div>
+    </div>
+    <div class="testimonial-dots" id="testimonialDots">
+      <div class="testimonial-dot active" data-index="0"></div>
+      <div class="testimonial-dot" data-index="1"></div>
+      <div class="testimonial-dot" data-index="2"></div>
+      <div class="testimonial-dot" data-index="3"></div>
+      <div class="testimonial-dot" data-index="4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ NOW BOOKING ═══════════ -->
+<section class="booking" id="booking">
+  <div class="booking-bg"></div>
+  <div class="booking-content reveal">
+    <h2>Now Booking 2026</h2>
+    <p>Let's create something beautiful together</p>
+    <a href="#contact" class="booking-cta">Get In Touch</a>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section class="section section-lg contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title-script">Let's Connect</h2>
+      <p class="section-subtitle">Ready to capture your most precious moments? Reach out and let's make Endless Memories together.</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3>Say Hello</h3>
+        <p>For inquiries into our availability, please use the form or reach out directly. We would love to hear from you and will do our best to get back to you soon.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <span><a href="tel:3473694969">(347) 369-4969</a></span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <span><a href="mailto:endless1memories@gmail.com">endless1memories@gmail.com</a></span>
+        </div>
+        <div class="contact-socials">
+          <a href="https://instagram.com/endlessmemories_ny" target="_blank" rel="noopener" class="contact-social" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+          </a>
+          <a href="https://facebook.com/endlessmemories.ny" target="_blank" rel="noopener" class="contact-social" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://tiktok.com/@endlessmemoriesny" target="_blank" rel="noopener" class="contact-social" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form reveal-right" onsubmit="return handleSubmit(event)">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <textarea name="message" placeholder="Tell us about the session you're envisioning..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <nav class="footer-nav">
+        <a href="#about">About</a>
+        <a href="#gallery">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-center">
+        <img src="Images/qt=q_95.webp" alt="Endless Memories" class="footer-logo">
+        <p class="footer-tagline">One click at a time</p>
+      </div>
+      <div class="footer-socials">
+        <a href="https://instagram.com/endlessmemories_ny" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+        </a>
+        <a href="https://facebook.com/endlessmemories.ny" target="_blank" rel="noopener" class="footer-social" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://tiktok.com/@endlessmemoriesny" target="_blank" rel="noopener" class="footer-social" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 Endless Memories Photography &mdash; All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ FLOATING BOOK NOW ═══════════ -->
+<a href="#contact" class="float-btn" id="floatBtn">Book Now</a>
+
+<!-- ═══════════ LIGHTBOX ═══════════ -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lightboxClose"></div>
+  <div class="lightbox-nav lightbox-prev" id="lightboxPrev">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </div>
+  <img src="" alt="Gallery Photo" id="lightboxImg">
+  <div class="lightbox-nav lightbox-next" id="lightboxNext">
+    <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   PAGE LOADER
+   ═══════════════════════════════════════════ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1800);
+});
+
+/* ═══════════════════════════════════════════
+   SCROLL-BASED NAVIGATION
+   ═══════════════════════════════════════════ */
+const nav = document.getElementById('nav');
+const floatBtn = document.getElementById('floatBtn');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 80);
+  floatBtn.classList.toggle('visible', y > window.innerHeight * 0.8);
+  lastScroll = y;
+}, { passive: true });
+
+/* ═══════════════════════════════════════════
+   HAMBURGER MENU
+   ═══════════════════════════════════════════ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+});
+
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL (Intersection Observer)
+   ═══════════════════════════════════════════ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  revealObserver.observe(el);
+});
+
+/* ═══════════════════════════════════════════
+   ANIMATED COUNTERS
+   ═══════════════════════════════════════════ */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counters = entry.target.querySelectorAll('[data-count]');
+      counters.forEach(counter => {
+        const target = parseInt(counter.dataset.count);
+        const duration = 2000;
+        const start = performance.now();
+        const animate = (now) => {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counter.textContent = Math.round(target * eased);
+          if (progress < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+      });
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stats-grid').forEach(el => counterObserver.observe(el));
+
+/* ═══════════════════════════════════════════
+   GALLERY FILTERS
+   ═══════════════════════════════════════════ */
+const filterBtns = document.querySelectorAll('.gallery-filter');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+const viewMoreBtn = document.getElementById('viewMoreBtn');
+const viewMoreText = viewMoreBtn.querySelector('.btn-text');
+const galleryGrid = document.getElementById('galleryGrid');
+let galleryExpanded = false;
+let isAnimating = false;
+let activeFilter = 'all';
+
+function toggleGallery() {
+  if (isAnimating) return;
+  isAnimating = true;
+
+  // Fade the grid out
+  galleryGrid.classList.add('transitioning');
+  viewMoreBtn.classList.add('fading');
+
+  setTimeout(() => {
+    const extras = document.querySelectorAll('.gallery-item.extra-hidden');
+    if (!galleryExpanded) {
+      // Expand
+      galleryExpanded = true;
+      extras.forEach(item => item.classList.add('revealed'));
+      viewMoreText.textContent = 'Show Less';
+    } else {
+      // Collapse — scroll first while grid is still faded out, then remove items
+      galleryExpanded = false;
+      const galleryHeader = document.querySelector('#gallery .section-header');
+      const offset = nav.offsetHeight + 20;
+      const top = galleryHeader.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'instant' });
+      extras.forEach(item => item.classList.remove('revealed'));
+      viewMoreText.textContent = 'View More';
+    }
+
+    // Fade the grid back in
+    viewMoreBtn.classList.remove('fading');
+    requestAnimationFrame(() => {
+      galleryGrid.classList.remove('transitioning');
+      setTimeout(() => { isAnimating = false; }, 500);
+    });
+  }, 500);
+}
+
+viewMoreBtn.addEventListener('click', toggleGallery);
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+
+    if (activeFilter !== 'all') {
+      document.querySelectorAll('.gallery-item.extra-hidden').forEach(item => {
+        item.classList.add('revealed');
+      });
+      viewMoreBtn.classList.add('btn-hidden');
+    } else {
+      viewMoreBtn.classList.remove('btn-hidden');
+      if (!galleryExpanded) {
+        document.querySelectorAll('.gallery-item.extra-hidden').forEach(item => {
+          item.classList.remove('revealed');
+        });
+        viewMoreText.textContent = 'View More';
+      } else {
+        viewMoreText.textContent = 'Show Less';
+      }
+    }
+
+    galleryItems.forEach(item => {
+      if (activeFilter === 'all' || item.dataset.category === activeFilter) {
+        item.classList.remove('hiding');
+      } else {
+        item.classList.add('hiding');
+      }
+    });
+  });
+});
+
+/* ═══════════════════════════════════════════
+   LIGHTBOX
+   ═══════════════════════════════════════════ */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+let currentLightboxIndex = 0;
+let visibleItems = [];
+
+function getVisibleItems() {
+  return Array.from(galleryItems).filter(item => !item.classList.contains('hiding'));
+}
+
+function openLightbox(index) {
+  visibleItems = getVisibleItems();
+  currentLightboxIndex = index;
+  const img = visibleItems[index].querySelector('img');
+  lightboxImg.src = img.src;
+  lightboxImg.alt = img.alt;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function navigateLightbox(dir) {
+  visibleItems = getVisibleItems();
+  currentLightboxIndex = (currentLightboxIndex + dir + visibleItems.length) % visibleItems.length;
+  const img = visibleItems[currentLightboxIndex].querySelector('img');
+  lightboxImg.style.opacity = '0';
+  setTimeout(() => {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxImg.style.opacity = '1';
+  }, 200);
+}
+
+galleryItems.forEach((item, i) => {
+  item.addEventListener('click', () => {
+    const vis = getVisibleItems();
+    const idx = vis.indexOf(item);
+    openLightbox(idx >= 0 ? idx : 0);
+  });
+});
+
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', () => navigateLightbox(-1));
+document.getElementById('lightboxNext').addEventListener('click', () => navigateLightbox(1));
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  if (e.key === 'ArrowRight') navigateLightbox(1);
+});
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS CAROUSEL
+   ═══════════════════════════════════════════ */
+const slides = document.querySelectorAll('.testimonial-slide');
+const dots = document.querySelectorAll('.testimonial-dot');
+let currentSlide = 0;
+let testimonialInterval;
+
+function goToSlide(index) {
+  slides[currentSlide].classList.add('exit');
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+
+  setTimeout(() => {
+    slides[currentSlide].classList.remove('exit');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }, 100);
+}
+
+function nextSlide() {
+  goToSlide((currentSlide + 1) % slides.length);
+}
+
+function startAutoplay() {
+  testimonialInterval = setInterval(nextSlide, 5000);
+}
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    clearInterval(testimonialInterval);
+    goToSlide(parseInt(dot.dataset.index));
+    startAutoplay();
+  });
+});
+
+startAutoplay();
+
+/* ═══════════════════════════════════════════
+   FORM HANDLER
+   ═══════════════════════════════════════════ */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Message Sent!';
+  btn.style.background = '#1B1B1B';
+  setTimeout(() => {
+    btn.textContent = 'Send Message';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+  return false;
+}
+
+/* ═══════════════════════════════════════════
+   SMOOTH SCROLL for anchor links
+   ═══════════════════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const offset = nav.offsetHeight + 10;
+      const position = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: position, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
